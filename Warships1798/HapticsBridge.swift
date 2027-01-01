@@ -3,10 +3,13 @@ import WebKit
 import CoreHaptics
 
 /// Native Core Haptics & Taptic Engine bridge connected to `window.webkit.messageHandlers.haptics`.
-/// Delivers physical 32-pounder broadside recoil, stern-rake timber crunch, anchor drops, and brass binnacle ticks.
+/// Uses asynchronous `CHHapticEngine.start(completionHandler:)` so launch and foreground transitions
+/// never block the main thread or trigger iOS watchdog terminations.
 final class HapticsBridge: NSObject, WKScriptMessageHandler {
 
     private var engine: CHHapticEngine?
+    private var engineStarted = false
+    private var engineStartFailed = false
     private let supportsCoreHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics
 
     private let lightGen  = UIImpactFeedbackGenerator(style: .light)
@@ -17,8 +20,14 @@ final class HapticsBridge: NSObject, WKScriptMessageHandler {
     override init() {
         super.init()
         prepareGenerators()
-        setupCoreHaptics()
+        startEngineAsync()
 
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(appWillEnterForeground),
+            name: .warshipsSceneWillEnterForeground,
+            object: nil
+        )
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(appWillEnterForeground),
@@ -34,24 +43,49 @@ final class HapticsBridge: NSObject, WKScriptMessageHandler {
         rigidGen.prepare()
     }
 
-    private func setupCoreHaptics() {
+    private func startEngineAsync() {
         guard supportsCoreHaptics else { return }
-        do {
-            let eng = try CHHapticEngine()
-            eng.playsHapticsOnly = true
-            eng.resetHandler = { [weak self] in
-                try? self?.engine?.start()
+        if engine == nil {
+            do {
+                let eng = try CHHapticEngine()
+                eng.playsHapticsOnly = true
+                eng.isAutoShutdownEnabled = true
+                eng.stoppedHandler = { [weak self] _ in
+                    DispatchQueue.main.async { self?.engineStarted = false }
+                }
+                eng.resetHandler = { [weak self] in
+                    DispatchQueue.main.async {
+                        self?.engineStarted = false
+                        self?.startEngineAsync()
+                    }
+                }
+                self.engine = eng
+            } catch {
+                self.engine = nil
+                self.engineStartFailed = true
+                return
             }
-            try eng.start()
-            self.engine = eng
-        } catch {
-            self.engine = nil
         }
+
+        engine?.start(completionHandler: { [weak self] error in
+            DispatchQueue.main.async {
+                if error != nil {
+                    self?.engineStarted = false
+                    self?.engineStartFailed = true
+                } else {
+                    self?.engineStarted = true
+                    self?.engineStartFailed = false
+                }
+            }
+        })
     }
 
     @objc private func appWillEnterForeground() {
         prepareGenerators()
-        try? engine?.start()
+        engineStartFailed = false
+        if !engineStarted {
+            startEngineAsync()
+        }
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -83,8 +117,11 @@ final class HapticsBridge: NSObject, WKScriptMessageHandler {
     }
 
     private func playEvents(_ events: [CHHapticEvent], fallback: () -> Void) {
-        guard supportsCoreHaptics, let engine = engine else {
+        guard supportsCoreHaptics, !engineStartFailed, engineStarted, let engine = engine else {
             fallback()
+            if supportsCoreHaptics && !engineStartFailed && !engineStarted {
+                startEngineAsync()
+            }
             return
         }
         do {
@@ -92,7 +129,7 @@ final class HapticsBridge: NSObject, WKScriptMessageHandler {
             let player = try engine.makePlayer(with: pattern)
             try player.start(atTime: CHHapticTimeImmediate)
         } catch {
-            try? engine.start()
+            engineStarted = false
             fallback()
         }
     }
@@ -128,7 +165,6 @@ final class HapticsBridge: NSObject, WKScriptMessageHandler {
     private func playBroadside(power: Float) {
         let p = max(0.45, min(1.0, power))
         let events = [
-            // Rolling 32-pounder gun-deck volley transients + oak carriage recoil rumble
             CHHapticEvent(eventType: .hapticTransient, parameters: [
                 CHHapticEventParameter(parameterID: .hapticIntensity, value: p),
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.72)

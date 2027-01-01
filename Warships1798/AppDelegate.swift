@@ -4,20 +4,24 @@ import AVFoundation
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
         configureAudioSession()
-
-        let win = UIWindow(frame: UIScreen.main.bounds)
-        win.backgroundColor = UIColor(red: 5.0 / 255.0, green: 12.0 / 255.0, blue: 21.0 / 255.0, alpha: 1.0)
-        win.rootViewController = GameViewController()
-        win.makeKeyAndVisible()
-        self.window = win
         return true
+    }
+
+    // MARK: - UISceneSession Lifecycle (Required for Xcode 27 / iOS 27 SDK)
+
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting connectingSceneSession: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
     }
 
     func application(
@@ -30,11 +34,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private func configureAudioSession() {
         let session = AVAudioSession.sharedInstance()
         do {
-            // .playback allows the Boccherini score & cannonades to play reliably in game mode
             try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             try session.setActive(true)
         } catch {
-            // Non-fatal audio session setup fallback
+            // Non-fatal audio session fallback
         }
 
         NotificationCenter.default.addObserver(

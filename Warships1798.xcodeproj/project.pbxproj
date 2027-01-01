@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A10000011798000100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000011798000100000001 /* AppDelegate.swift */; };
+		A10000081798000100000008 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000091798000100000009 /* SceneDelegate.swift */; };
 		A10000021798000100000002 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000021798000100000002 /* GameViewController.swift */; };
 		A10000031798000100000003 /* LocalSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000031798000100000003 /* LocalSchemeHandler.swift */; };
 		A10000041798000100000004 /* HapticsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000041798000100000004 /* HapticsBridge.swift */; };
@@ -19,6 +20,7 @@
 /* Begin PBXFileReference section */
 		A20000001798000100000000 /* Warships1798.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Warships1798.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000011798000100000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000091798000100000009 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A20000021798000100000002 /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
 		A20000031798000100000003 /* LocalSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSchemeHandler.swift; sourceTree = "<group>"; };
 		A20000041798000100000004 /* HapticsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsBridge.swift; sourceTree = "<group>"; };
@@ -51,6 +53,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000011798000100000001 /* AppDelegate.swift */,
+				A20000091798000100000009 /* SceneDelegate.swift */,
 				A20000021798000100000002 /* GameViewController.swift */,
 				A20000031798000100000003 /* LocalSchemeHandler.swift */,
 				A20000041798000100000004 /* HapticsBridge.swift */,
@@ -142,6 +145,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000011798000100000001 /* AppDelegate.swift in Sources */,
+				A10000081798000100000008 /* SceneDelegate.swift in Sources */,
 				A10000021798000100000002 /* GameViewController.swift in Sources */,
 				A10000031798000100000003 /* LocalSchemeHandler.swift in Sources */,
 				A10000041798000100000004 /* HapticsBridge.swift in Sources */,
