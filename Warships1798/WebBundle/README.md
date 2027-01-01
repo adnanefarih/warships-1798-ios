@@ -1,0 +1,29 @@
+# WARSHIPS 1798: SEA BATTLE — SIGNAL & SILENCE — LIVING ADMIRALTY EDITION (v13 — Candlelit 1798 Copperplate Chart & Full Living HUD Master)
+
+*A complete 5-Chapter nocturnal naval espionage & historical seamanship game scored live with Luigi Boccherini's Op. 30 No. 6 & Fandango—featuring a living, breathing, storm-coupled 1798 Quarterdeck UI built for iPhone, iPad, and Desktop.*
+
+## How to Play
+- **Desktop / Mac / Windows:** Double-click `index.html` in any modern browser (zero setup, zero CORS issues).
+- **iPhone / iPad Testing over Wi-Fi:** Run `./start_local_server.sh` (Mac/Linux) or `start_local_server.bat` (Windows), open Safari on iPhone/iPad, and tap *Share → Add to Home Screen*.
+
+## The Living Quarterdeck UI (Zero Rectangular Toolbars)
+- **Storm-Coupled Physical Instruments:** All instruments breathe gently with the sea swell, dim to moonlit indigo-bronze in *Strict Silence*, catch golden glints from lightning & muzzle flashes, and physically recoil when broadsides roar.
+- **Gimballed Brass Binnacle & Curved Sail Quadrant (Bottom-Left):** Spring-damped liquid compass needle, rotating gimbal lugs, live wet raindrops sliding down the glass dome, flickering oil hood lamp, and live wind-rippled cloth Squadron Pennants (`Vanguard / Orion / Mutine`).
+- **Hand-Torn Deckled Vellum Night Signal Folio (Bottom-Center):** Genuine irregular torn rag-paper silhouette lit by a **live flickering tallow candle**, animated horn-lantern hoist cages, and an organic 3D **crimson Admiralty wax seal** on *Signal No. 16*. Folds into a **living swinging brass ship's lantern** (default on iPhone).
+- **Twin Cast-Iron & Brass Lanyard Medallions (Bottom-Right):** Circular gun-deck breech medallions ringed by **360° burning slow-match linstock fuses** spraying live sparks as guns load, recoiling with powder sparks when fired, paired with embossed circular cast-iron **Shot Coins** (auto-switching to a 44pt Shot Drum on iPhone).
+
+## Living Title Tableau (v7)
+- **Asymmetric Cinema Composition:** Left-third etched typography, hand-torn vellum primary dispatch stamped with a 3D melted crimson Admiralty wax seal, and copperplate secondary menu entries leaving the right two-thirds open for the storm sea.
+- **Live Sailing Battle-Eve Diorama:** *HMS Vanguard* and *HMS Orion* sail steadily in Line Ahead with real silver wakes while distant French signal rockets and fog cannon flashes periodically silhouette an enemy three-decker on the eastern horizon.
+- **Interactive Swinging Brass Lantern:** Click or tap the hanging brass ship's lantern in the upper-right corner of the title screen to physically close its shutter doors, extinguishing the squadron's stern lanterns into moonlit *Strict Silence* and shifting Boccherini from *Ave Maria* into *Nocturne*.
+- **22-Quote Historical Era Anthology (v8):** Features 22 authentic quotations from Nelson, Foley, Voltaire, Napoleon, St. Vincent, John Paul Jones, Burke, Rousseau, Gibbon, Samuel Johnson, Thomas Paine, and William Pitt—auto-rotating every 60 seconds or advancing with a smooth ink dissolve whenever you click directly on the quote, paired with aged iron-gall sepia calligraphy on the vellum dispatch.
+
+## 1:1 Historical Grand Fleet & Divisional Pennants (v10)
+- **Full 32-Ship Battle of the Nile (Chapter IV):** Command all 15 historical Royal Navy vessels (*Vanguard, Goliath, Zealous, Orion, Audacious, Theseus, Minotaur, Defence, Bellerophon, Majestic, Leander, Culloden, Swiftsure, Alexander*, and 16-gun brig *Mutine*) against Vice-Admiral Brueys's complete 17-ship French fleet (all 13 anchored Ships of the Line from *Le Guerrier* to *L'Orient* and *Le Timoléon* + all 4 frigates) across an expanded `6800 × 4200` Aboukir Bay.
+- **Historical Campaign Escalation:** Chapter I features Nelson's historical 3-74 detached squadron (*Vanguard, Orion, Alexander* + *Mutine*); Chapters II & III scale up after Troubridge's reinforcement; Chapter IV unleashes the full 32-ship Nile battle (complete with *Culloden*'s shoal beacon and *Swiftsure* & *Alexander*'s after-dark arrival); Chapter V pits your divisions against Villeneuve's intact 4-ship French rear breakout (*Guillaume Tell, Généreux, Diane, Justice*).
+- **Divisional Pennants (`F1–F4`):** Four wind-rippled cloth pennants (*Flagship*, *Inshore Van*, *Seaward Line*, *Scout*) keep the iPhone/iPad Two-Thumb HUD clean—hoist **Signal 22** to send Foley's entire 5-ship Van threading the 3½-fathom inshore passage, hoist **Signal 48** for ship-by-ship leapfrog stern-anchoring down the French crescent, or tap any individual warship on the sea (or re-tap a division pennant) to relay direct orders.
+- **64-Light WebGL2 Chiaroscuro & 60 FPS Mobile Optimization:** Upgraded shader uniform arrays to 64 prioritized lights, 15 Hz staggered sensory AI, and AABB-culled gunsmoke LOS checks.
+
+## Vertical Signal Halyard & Two-Stage 1798 Admiralty Chart (v11)
+- **Vertical Mast Signal Halyard (Option A):** Replaced the wide horizontal pennant shelf with an ultra-compact vertical halyard tucked neatly along the far-left edge beside the Brass Binnacle—freeing ~500 pixels of open ocean while keeping animated fluttering cloth division flags (`1–4`) and floating water nameplates.
+- **Two-Stage 1798 Hydrographic Traverse Chart (`[M]` or Top-Right Chart Scroll):** Purely informational dead-reckoning chart rendered in the style of William Heather & Alexander Dalrymple (1798) with laid rag-linen, radiating 16-point rhumb lines, chessboard neatline border, stippled fathom soundings, lead-pencil British wake trails, live crimson sighted enemy marks, fading hollow chalk *Last Sighted* ghosts, acoustic sound-fix rays, permanent sunken enemy wrecks (`✛`), and Royal Navy mourning crosses (`†`). Tap once for the **Compact Corner Plot**, tap again (or tap the corner plot) to **Unfold Across the Chart Table**, and tap once more (or `Esc`) to roll it away.

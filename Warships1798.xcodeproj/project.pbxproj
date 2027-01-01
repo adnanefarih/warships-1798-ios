@@ -1,0 +1,272 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000011798000100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000011798000100000001 /* AppDelegate.swift */; };
+		A10000021798000100000002 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000021798000100000002 /* GameViewController.swift */; };
+		A10000031798000100000003 /* LocalSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000031798000100000003 /* LocalSchemeHandler.swift */; };
+		A10000041798000100000004 /* HapticsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000041798000100000004 /* HapticsBridge.swift */; };
+		A10000051798000100000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000051798000100000005 /* Assets.xcassets */; };
+		A10000061798000100000006 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A20000061798000100000006 /* LaunchScreen.storyboard */; };
+		A10000071798000100000007 /* WebBundle in Resources */ = {isa = PBXBuildFile; fileRef = A20000071798000100000007 /* WebBundle */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000001798000100000000 /* Warships1798.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Warships1798.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000011798000100000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000021798000100000002 /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		A20000031798000100000003 /* LocalSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSchemeHandler.swift; sourceTree = "<group>"; };
+		A20000041798000100000004 /* HapticsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsBridge.swift; sourceTree = "<group>"; };
+		A20000051798000100000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000061798000100000006 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A20000071798000100000007 /* WebBundle */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebBundle; sourceTree = "<group>"; };
+		A20000081798000100000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000011798000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000001798000100000000 = {
+			isa = PBXGroup;
+			children = (
+				A40000011798000100000001 /* Warships1798 */,
+				A40000021798000100000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000011798000100000001 /* Warships1798 */ = {
+			isa = PBXGroup;
+			children = (
+				A20000011798000100000001 /* AppDelegate.swift */,
+				A20000021798000100000002 /* GameViewController.swift */,
+				A20000031798000100000003 /* LocalSchemeHandler.swift */,
+				A20000041798000100000004 /* HapticsBridge.swift */,
+				A20000051798000100000005 /* Assets.xcassets */,
+				A20000061798000100000006 /* LaunchScreen.storyboard */,
+				A20000081798000100000008 /* Info.plist */,
+				A20000071798000100000007 /* WebBundle */,
+			);
+			path = Warships1798;
+			sourceTree = "<group>";
+		};
+		A40000021798000100000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000001798000100000000 /* Warships1798.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000011798000100000001 /* Warships1798 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000021798000100000002 /* Build configuration list for PBXNativeTarget "Warships1798" */;
+			buildPhases = (
+				A60000011798000100000001 /* Sources */,
+				A30000011798000100000001 /* Frameworks */,
+				A70000011798000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Warships1798;
+			productName = Warships1798;
+			productReference = A20000001798000100000000 /* Warships1798.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000011798000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					A50000011798000100000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = A80000011798000100000001 /* Build configuration list for PBXProject "Warships1798" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000001798000100000000;
+			productRefGroup = A40000021798000100000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000011798000100000001 /* Warships1798 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A70000011798000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000061798000100000006 /* LaunchScreen.storyboard in Resources */,
+				A10000051798000100000005 /* Assets.xcassets in Resources */,
+				A10000071798000100000007 /* WebBundle in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000011798000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000011798000100000001 /* AppDelegate.swift in Sources */,
+				A10000021798000100000002 /* GameViewController.swift in Sources */,
+				A10000031798000100000003 /* LocalSchemeHandler.swift in Sources */,
+				A10000041798000100000004 /* HapticsBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A90000011798000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A90000021798000100000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A90000031798000100000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Warships1798/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourstudio.warships1798;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90000041798000100000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Warships1798/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourstudio.warships1798;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000011798000100000001 /* Build configuration list for PBXProject "Warships1798" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000011798000100000001 /* Debug */,
+				A90000021798000100000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000021798000100000002 /* Build configuration list for PBXNativeTarget "Warships1798" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000031798000100000003 /* Debug */,
+				A90000041798000100000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000011798000100000001 /* Project object */;
+}

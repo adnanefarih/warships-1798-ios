@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Warships 1798" />
+  <meta name="theme-color" content="#050c15" />
+  <title>Warships 1798: Sea Battle — Signal &amp; Silence</title>
+  <link rel="stylesheet" href="assets/styles/auteur.css" />
+</head>
+<body>
+
+  <!-- DUAL-PASS WEBGL2 TURNER OCEAN + DIEGETIC 2D FLEET + CHIAROSCURO LIGHTING -->
+  <div id="viewport">
+    <canvas id="gl-ocean"></canvas>
+    <canvas id="battle-canvas"></canvas>
+    <canvas id="gl-light"></canvas>
+  </div>
+  <div id="cabin-bezel"></div>
+  <div id="flint-flash"></div>
+
+  <!-- iPHONE PORTRAIT ORIENTATION GUARD -->
+  <div id="rotate-guard">
+    <div class="rotate-compass"></div>
+    <div class="rotate-title">Rotate to Landscape</div>
+    <p class="rotate-sub">Turn your iPhone sideways to take the Quarterdeck with two-thumb Binnacle &amp; Broadside controls.</p>
+    <button id="btn-dismiss-rotate" class="ghost-link">Continue in Portrait Anyway</button>
+  </div>
+
+  <!-- DIEGETIC COLD OPEN -->
+  <div id="cold-open">
+    <div class="cold-date">Mediterranean Station • May – August 1798</div>
+    <div class="cold-compass"></div>
+    <button id="btn-flint" class="btn-flint">Strike Flint</button>
+    <div class="cold-hint">Ignite the binnacle lantern &amp; Boccherini chamber score</div>
+  </div>
+
+  <!-- LIVING ASYMMETRIC KOJIMA TITLE TABLEAU -->
+  <div id="title-overlay" class="hidden">
+    <canvas id="title-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Upper-Right Interactive Swinging Brass Ship's Lantern (Teaches Signal vs. Silence Live!) -->
+    <button id="btn-title-lantern" class="title-lantern-rig" title="Click to hood or unhood the ship's lantern">
+      <canvas id="title-lantern-canvas" width="116" height="168"></canvas>
+      <span class="tl-caption" id="title-lantern-state">Lantern Lit</span>
+      <span class="tl-hint">Tap to hood</span>
+    </button>
+
+    <!-- Left-Third Cinema Composition (Right Two-Thirds Wide Open for Sailing Squadron!) -->
+    <div class="title-left-column">
+      <div class="title-kicker">Mediterranean Station • 1798</div>
+      <h1 class="title-main">
+        <span class="tm-words">WARSHIPS</span>
+        <span class="tm-year">1798</span>
+      </h1>
+      <div class="title-sub">Sea Battle • Signal &amp; Silence</div>
+      <div class="title-rule"></div>
+      <blockquote id="title-quote-block" class="title-epigraph" role="button" tabindex="0" title="Click to turn to another reflection from the era">
+        <span id="title-quote-text" class="tq-text">“Before this time to-morrow I shall have gained a peerage, or Westminster Abbey.”</span>
+        <cite id="title-quote-author" class="tq-author">— Horatio Nelson, 1 August 1798</cite>
+      </blockquote>
+
+      <!-- Hand-Torn Deckled Vellum Primary Dispatch Stamped with 3D Crimson Wax Seal -->
+      <div class="title-dispatch-stack">
+        <button id="btn-continue" class="dispatch-cta hidden-tool">
+          <span class="dispatch-seal" aria-hidden="true"></span>
+          <span class="dispatch-copy">
+            <span class="dispatch-kicker">Admiralty Orders • Resume Watch</span>
+            <span class="dispatch-label" id="btn-continue-label">Continue Campaign</span>
+          </span>
+        </button>
+
+        <button id="btn-new-campaign" class="dispatch-cta">
+          <span class="dispatch-seal" aria-hidden="true"></span>
+          <span class="dispatch-copy">
+            <span class="dispatch-kicker">HMS Vanguard • 1 August 1798</span>
+            <span class="dispatch-label" id="btn-new-label">Take the Quarterdeck</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Engraved Copperplate Secondary Menu Entries (Zero Underlined Web Links!) -->
+      <nav class="title-copperplate-nav" aria-label="Quarterdeck Menu">
+        <button id="btn-title-tutorial" class="cp-item cp-tutorial-item">
+          <span class="cp-flame tut-flame"></span>
+          <span class="cp-text">Quarterdeck Sea Trials (Interactive Tutorial)</span>
+        </button>
+        <button id="btn-title-fresh" class="cp-item hidden-tool">
+          <span class="cp-flame"></span>
+          <span class="cp-text">Begin Fresh 1798 Campaign</span>
+        </button>
+        <button id="btn-title-chart" class="cp-item">
+          <span class="cp-flame"></span>
+          <span class="cp-text">Mediterranean Campaign Chart</span>
+        </button>
+        <button id="btn-title-cabin" class="cp-item">
+          <span class="cp-flame"></span>
+          <span class="cp-text">The Great Cabin &amp; Boccherini Score</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom-Right Living Chamber Score Whisper with Bowed Cello-String Shimmer -->
+    <div class="title-score-whisper">
+      <canvas id="title-score-wave" width="84" height="22" aria-hidden="true"></canvas>
+      <div class="tsw-meta">
+        <span class="tsw-composer">Luigi Boccherini • Op. 30 No. 6</span>
+        <span id="title-now-playing" class="tsw-track">I. Le Campane dell'Ave Maria</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SILENT CHAPTER TITLE CARD -->
+  <div id="chapter-card">
+    <div class="chap-num" id="chap-num">Chapter I</div>
+    <h2 class="chap-title" id="chap-title">The Blind Gale</h2>
+    <div class="chap-loc" id="chap-loc">Gulf of Lion — 21 May 1798 • 23:10 Hours</div>
+    <div class="chap-slash"></div>
+  </div>
+
+  <!-- FLOATING LOGBOOK RIBBON & ANTIQUE BRASS POCKET-WATCH TOP CONTROLS -->
+  <div id="top-bar" class="hud-hidden">
+    <div class="logbook-ribbon">
+      <span class="live-lamp-dot" id="top-lamp-dot"></span>
+      <span class="plate-title" id="hud-chapter">Chapter I • The Blind Gale</span>
+      <span class="telemetry-pill stealth" id="tel-signal">LANTERNS HOODED</span>
+      <span class="telemetry-pill hide-sm" id="tel-status">VEIL <b>UNBROKEN</b></span>
+      <button id="btn-obj-peek" class="wax-mini-btn" title="View Chapter Orders & Rival">i</button>
+      <button id="btn-exit-trials-top" class="trials-exit-pill hidden-tool" title="Conclude Free Practice & Return to Title">Exit Trials ✕</button>
+    </div>
+    <div class="top-actions">
+      <button id="btn-chart-toggle" class="watch-bezel-btn" title="Unroll Owen Bowen's Binnacle Plot & Hydrographic Chart [M]">
+        <svg class="ic-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 2A1.5 1.5 0 0 0 1 3.5v9A1.5 1.5 0 0 0 2.5 14h10a1.5 1.5 0 0 0 1.5-1.5V5.2L11.3 2H2.5zm.5 1.4h7.5v2.4h2.1v6.8H3V3.4zm1.5 2.1v1h4.5v-1H4.5zm0 2.4v1h6.5v-1H4.5zm0 2.4v1h5v-1h-5z"/></svg>
+      </button>
+      <button id="btn-follow" class="watch-bezel-btn active" title="Lock camera to commanded ship [H]">⌖</button>
+      <button id="btn-speed" class="watch-bezel-btn" title="Cycle Simulation Speed">1×</button>
+      <button id="btn-pause" class="watch-bezel-btn" title="Pause / Resume Watch [Space / P]">❚❚</button>
+      <button id="btn-cabin" class="watch-bezel-btn" title="Open Great Cabin, Chart & Score">⚙</button>
+    </div>
+  </div>
+
+  <!-- 1-TAP VELLUM OBJECTIVE POPOVER -->
+  <div id="objective-popover">
+    <div class="obj-pop-kicker" id="obj-pop-rival">Rival Commander</div>
+    <div class="obj-pop-text" id="tel-objective">Use Mutine's acoustic triangulation to hunt down and disable Kerguelen's night raiders.</div>
+  </div>
+
+  <!-- WHISPER TOAST FEEDBACK -->
+  <div id="order-toast"></div>
+
+  <!-- OPTIONAL INTERACTIVE QUARTERDECK TUTORIAL SLATE ("SEA TRIALS") -->
+  <div id="tutorial-card" aria-live="polite">
+    <div class="tut-head">
+      <div class="tut-meta">
+        <span id="tut-step-tag" class="tut-kicker">Lesson 1 of 7 • Optional</span>
+        <span id="tut-officer" class="tut-officer">Owen Bowen • Sailing Master</span>
+      </div>
+      <div id="tut-pips" class="tut-pips"></div>
+    </div>
+    <div id="tut-title" class="tut-title">1. Steer with the Brass Binnacle</div>
+    <div id="tut-body" class="tut-body">Drag around the <b>Brass Compass</b> (bottom-left) to turn HMS Vanguard toward the lit Target Hulk.</div>
+    <div id="tut-tip" class="tut-tip">Stay clear of the red upwind wedge so your square sails stay full.</div>
+    <div class="tut-foot">
+      <span id="tut-live-status" class="tut-status-pill">Course altered: 0° / 14°</span>
+      <div id="tut-step-actions" class="tut-actions">
+        <button id="btn-tut-skip" class="tut-link-btn" title="Skip to next lesson">Skip →</button>
+        <button id="btn-tut-exit" class="tut-link-btn danger" title="Exit Sea Trials anytime">Exit ✕</button>
+      </div>
+      <div id="tut-grad-actions" class="tut-actions hidden-tool">
+        <button id="btn-tut-freeplay" class="tut-cta-btn secondary">Free Practice</button>
+        <button id="btn-tut-home" class="tut-cta-btn secondary">Title Screen</button>
+        <button id="btn-tut-start-c1" class="tut-cta-btn primary">Sail Chapter I →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOJI SHINKAWA INK-BRUSH QUARTERDECK CODEC (Tap to Dismiss) -->
+  <div id="codec-panel" title="Tap to dismiss dispatch">
+    <div class="codec-portrait-wrap">
+      <img id="codec-img" alt="Officer Portrait" />
+    </div>
+    <div class="codec-body">
+      <div class="codec-header">
+        <span class="codec-speaker" id="codec-speaker">Capt. Thomas Hardy</span>
+        <span class="codec-freq" id="codec-freq">QUARTERDECK</span>
+      </div>
+      <div class="codec-text" id="codec-text"></div>
+    </div>
+  </div>
+
+  <!-- TWO-STAGE 1798 COPPERPLATE HYDROGRAPHIC SHEET (Candlelit Quarter-Folded Rag-Linen + Antique Brass Clasp) -->
+  <div id="admiralty-chart-panel" class="stage-corner">
+    <div class="ac-brass-clasp">
+      <button id="btn-chart-expand" class="ac-clasp-btn" title="Unfold full 1798 Admiralty copperplate sheet">⤢ Unfold Chart</button>
+      <button id="btn-chart-close" class="ac-wax-close" title="Roll up chart [M / Esc]">×</button>
+    </div>
+    <div class="ac-sheet-wrap" id="ac-canvas-wrap" title="Owen Bowen's 1798 Copperplate Traverse Plot (tap to unfold across chart table)">
+      <canvas id="admiralty-chart-canvas" width="660" height="430"></canvas>
+    </div>
+  </div>
+
+  <!-- BRASS SPYGLASS ESTIMATE (ENEMY) & QUARTERMASTER'S SLATE (FRIENDLY) -->
+  <div id="spyglass-panel">
+    <div class="spy-header">
+      <div>
+        <div class="spy-kicker" id="spy-kicker">Quartermaster's Slate</div>
+        <div class="spy-title" id="spy-title">HMS Vanguard</div>
+        <div class="spy-sub" id="spy-sub">FLAG 74 • Capt. Edward Berry</div>
+      </div>
+      <button id="btn-close-spy" class="spy-close" title="Close Slate">×</button>
+    </div>
+    <div id="spy-link-badge" class="spy-link-badge">DIRECT QUARTERDECK</div>
+    <div id="spy-rows" class="spy-rows"></div>
+    <div id="spy-note" class="spy-note"></div>
+    <div class="spy-actions">
+      <button id="btn-spy-center" class="brass-switch compact-sw">⌖ Center</button>
+      <button id="btn-spy-doctrine" class="brass-switch teal compact-sw hidden-tool">↩ Resume AI</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIVING 1798 PHYSICAL QUARTERDECK INSTRUMENTS (ZERO RECTANGULAR BOXES!)
+       Sways with Ocean Swell • Recoils on Broadsides • Live Candle & Fuse Sparks
+       ===================================================================== -->
+  <div id="hud-bottom-dock" class="hud-hidden">
+
+    <!-- LEFT THUMB CLUSTER: ULTRA-COMPACT VERTICAL MAST HALYARD + FREE-STANDING GIMBALLED BRASS BINNACLE & CURVED SAIL TELEGRAPH -->
+    <div class="hud-zone zone-left">
+      <div class="helm-rig">
+        <div id="pendant-strip" class="pendant-halyard" role="group" aria-label="Divisional Signal Halyard"></div>
+
+        <div class="binnacle-pedestal">
+          <div class="rig-tag" id="binnacle-label">Direct • Vanguard</div>
+          <div class="binnacle-wrap" title="Drag around the gimballed brass compass to steer [A/D]">
+            <canvas id="binnacle-canvas" width="160" height="160"></canvas>
+            <div class="binnacle-readout" id="binnacle-kts">3.4 kt</div>
+          </div>
+        </div>
+
+        <div class="telegraph-column">
+          <div class="sail-quadrant" role="group" aria-label="Canvas Telegraph">
+            <button class="sail-notch n3" data-canvas="3" title="Full Press [W]"><span class="notch-pip"></span>Full</button>
+            <button class="sail-notch n2 active" data-canvas="2" title="Fighting Topsails"><span class="notch-pip"></span>Battle</button>
+            <button class="sail-notch n1" data-canvas="1" title="Easy Topsails"><span class="notch-pip"></span>Easy</button>
+            <button class="sail-notch n0" data-canvas="0" title="Heave To / Brake [S]"><span class="notch-pip"></span>Heave</button>
+          </div>
+          <button id="btn-anchor" class="anchor-shackle-btn" title="Drop Stern Anchor / Cut Cable [K]">
+            <svg class="ic-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM7.2 5v7.6c-2-.3-3.4-1.5-3.8-3.1l1.1-.3-2.1-2-1.1 2.7 1-.2C3 12.6 5.2 14.3 8 14.5c2.8-.2 5-1.9 5.7-4.6l1 .2-1.1-2.7-2.1 2 1.1.3c-.4 1.6-1.8 2.8-3.8 3.1V5h2.2V3.8H5V5h2.2z"/></svg>
+            <span id="anchor-label">Anchor</span>
+            <span class="key-cap" id="anchor-count">K·2</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER ADAPTIVE CLUSTER: URGENT CONTEXT PILLS + HAND-TORN DECKLED VELLUM NIGHT SIGNAL FOLIO -->
+    <div class="hud-zone zone-center">
+
+      <div id="context-action-bar" class="context-action-bar">
+        <button id="btn-sig-gun" class="brass-switch amber pulse-glow hidden-tool" title="Fire 9-pdr signal gun to cut through gunsmoke">⚡ Signal Gun</button>
+        <button id="btn-board" class="brass-switch teal pulse-glow hidden-tool" title="Send prize crew aboard struck French hull [B]">⚔ Board Prize <span class="key-cap">B</span></button>
+        <button id="btn-fireship" class="brass-switch crimson pulse-glow hidden-tool" title="Ignite & unleash Fire-Brig Vulcan [V]">🔥 Ignite Vulcan <span class="key-cap">V</span></button>
+        <button id="btn-finish-watch" class="brass-switch amber active pulse-glow hidden-tool" title="Conclude engagement & enter Great Cabin [J]">✓ Secure Waters <span class="key-cap">J</span></button>
+      </div>
+
+      <!-- HAND-TORN DECKLED VELLUM SIGNAL FOLIO WITH LIVE FLICKERING TALLOW CANDLE & MELTED WAX SEAL! -->
+      <div id="signals-drawer" class="deckled-folio signals-mod">
+        <canvas id="folio-candle-canvas" class="folio-candle" width="48" height="56" aria-hidden="true"></canvas>
+        <div class="folio-inner">
+          <div class="folio-header">
+            <div class="folio-title-wrap">
+              <span class="folio-title">Night Signal Folio</span>
+              <span class="sig-los-badge" id="sig-delay-tag">LOS CLEAR</span>
+            </div>
+            <button id="btn-collapse-signals" class="folio-min-btn" title="Fold Signal Folio">▾ Fold</button>
+          </div>
+          <div class="signal-grid">
+            <button class="sig-btn active" data-night-sig="14" title="All divisions form disciplined Line Ahead columns">
+              <span class="hoist-pips"><i class="lp w"></i><i class="lp g"></i><i class="lp w"></i></span>
+              <span class="sig-txt"><b>14</b> Line Ahead</span>
+            </button>
+            <button class="sig-btn" data-night-sig="22" title="Foley's Van Division threads inshore while Seaward Division doubles outside!">
+              <span class="hoist-pips"><i class="lp g"></i><i class="lp w"></i><i class="lp a"></i></span>
+              <span class="sig-txt"><b>22</b> Double Inshore</span>
+            </button>
+            <button class="sig-btn" data-night-sig="31" title="Mutine sweeps wide to cross-triangulate bells">
+              <span class="hoist-pips"><i class="lp w"></i><i class="lp b"></i></span>
+              <span class="sig-txt"><b>31</b> Scout Flank</span>
+            </button>
+            <button class="sig-btn" data-night-sig="48" title="Arm divisions to drop stern anchors ship-by-ship abreast of the enemy line (or cut cables)">
+              <span class="hoist-pips"><i class="lp g"></i><i class="lp a"></i><i class="lp g"></i></span>
+              <span class="sig-txt"><b>48</b> Anchor Fleet</span>
+            </button>
+            <button class="sig-btn wax-seal-btn" data-night-sig="16" title="Light battle lanterns & press closely">
+              <span class="wax-crest" aria-hidden="true"></span>
+              <span class="sig-txt"><b>16</b> Close Action</span>
+            </button>
+            <button class="sig-btn ink-dark" data-night-sig="0" title="Hood stern lanterns & hold fire">
+              <span class="hoist-pips"><i class="lp b"></i><i class="lp d"></i></span>
+              <span class="sig-txt"><b>00</b> Strict Silence</span>
+            </button>
+          </div>
+          <div class="folio-rule"></div>
+          <div class="ruse-row">
+            <button id="btn-decoy" class="folio-ruse-btn" title="Drop glowing stern-lantern raft astern [R]">Decoy Raft <span class="folio-badge" id="decoy-count">2</span></button>
+            <button id="btn-false" class="folio-ruse-btn amber" title="Hoist French Tricolor — strike before firing! [C]">False Colors <span class="key-cap">C</span></button>
+            <button id="btn-spoof" class="folio-ruse-btn teal hidden-tool" title="Flash forged French challenge code [X]">Cipher Spoof <span class="key-cap">X</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVING SWINGING BRASS SHIP'S LANTERN MEDALLION (Collapsed / iPhone Default!) -->
+      <button id="btn-open-signals" class="signals-fab hidden-tool" title="Open Admiralty Night Signal Folio & Deception Tools">
+        <canvas id="fab-lantern-canvas" width="36" height="42" aria-hidden="true"></canvas>
+        <span class="fab-stack">
+          <span class="fab-text">Signal Folio</span>
+          <span class="fab-sub">Hoist <b id="fab-active-sig">14</b></span>
+        </span>
+      </button>
+
+    </div>
+
+    <!-- RIGHT THUMB CLUSTER: TWIN CIRCULAR CAST-IRON & BRASS LANYARD MEDALLIONS + BURNING LINSTOCK FUSE RINGS + SHOT COINS -->
+    <div class="hud-zone zone-right">
+      <div class="gunnery-rig">
+        <div class="lanyard-pair">
+          <button id="btn-fire-port" class="medallion-lanyard port-med" title="Pull Port Broadside Lanyard [Q]">
+            <canvas id="lanyard-canvas-port" class="lanyard-ring-cv" width="132" height="132"></canvas>
+            <span class="med-label">
+              <span class="med-dir">◀ PORT</span>
+              <span class="med-sub" id="port-status">Loaded</span>
+              <span class="key-cap med-key">Q</span>
+            </span>
+          </button>
+
+          <button id="btn-fire-stbd" class="medallion-lanyard stbd-med" title="Pull Starboard Broadside Lanyard [E]">
+            <canvas id="lanyard-canvas-stbd" class="lanyard-ring-cv" width="132" height="132"></canvas>
+            <span class="med-label">
+              <span class="med-dir">STBD ▶</span>
+              <span class="med-sub" id="stbd-status">Loaded</span>
+              <span class="key-cap med-key">E</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="shot-tray">
+          <!-- Wide iPad/Desktop Cast-Iron Embossed Shot Coins -->
+          <div class="shot-coins wide-ammo">
+            <button class="shot-coin active" data-ammo="ROUND" title="Round Shot [1]">
+              <svg class="shot-svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="currentColor"/></svg>
+              <span>Round</span>
+            </button>
+            <button class="shot-coin" data-ammo="DOUBLE" title="Double-Shotted [2]">
+              <svg class="shot-svg" viewBox="0 0 16 16"><circle cx="5.2" cy="8.5" r="3.6" fill="currentColor"/><circle cx="11.2" cy="7.5" r="3.6" fill="currentColor"/></svg>
+              <span>Double</span>
+            </button>
+            <button class="shot-coin" data-ammo="CHAIN" title="Chain Shot [3]">
+              <svg class="shot-svg" viewBox="0 0 16 16"><circle cx="3.8" cy="8" r="2.7" fill="currentColor"/><circle cx="12.2" cy="8" r="2.7" fill="currentColor"/><path d="M6.2 8h3.6" stroke="currentColor" stroke-width="1.7" stroke-dasharray="1.5 1"/></svg>
+              <span>Chain</span>
+            </button>
+            <button class="shot-coin" data-ammo="GRAPE" title="Grape Shot [4]">
+              <svg class="shot-svg" viewBox="0 0 16 16"><circle cx="8" cy="4.2" r="2" fill="currentColor"/><circle cx="5.4" cy="8" r="2" fill="currentColor"/><circle cx="10.6" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="11.8" r="2" fill="currentColor"/></svg>
+              <span>Grape</span>
+            </button>
+          </div>
+          <!-- Compact iPhone Thumb-Friendly Shot Drum Cycler -->
+          <button id="btn-ammo-cycle" class="brass-switch compact-ammo" title="Tap to cycle shot load">
+            <span id="ammo-cycle-label">● Round Shot</span> <span class="cycle-ic">↻</span>
+          </button>
+          <button id="btn-autofire" class="auto-clasp-btn" title="Auto-fire when guns bear [G]">Auto <span class="key-cap">G</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- THE GREAT CABIN SANCTUARY & 1798 MEDITERRANEAN CAMPAIGN CHART -->
+  <div id="sanctuary-modal" class="modal-backdrop">
+    <div class="modal-card sanctuary-card">
+      <div class="sanctuary-header">
+        <div>
+          <div class="np-kicker">HMS Vanguard — Stern Gallery</div>
+          <h2 style="margin:2px 0 0;border:none;padding:0;">The Great Cabin</h2>
+        </div>
+        <div class="cabin-tabs">
+          <button class="cabin-tab active" data-cabin-tab="chart">Campaign Chart</button>
+          <button class="cabin-tab" data-cabin-tab="refit">Refit &amp; Duet</button>
+          <button class="cabin-tab" data-cabin-tab="ledger">Casualty Roll</button>
+          <button class="cabin-tab" data-cabin-tab="audio">Score &amp; Art</button>
+        </div>
+      </div>
+
+      <div class="tab-pane active" data-pane="chart">
+        <div class="med-chart-wrap">
+          <svg class="med-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
+            <rect width="800" height="320" fill="#17242e" />
+            <g stroke="rgba(201,156,74,0.12)" stroke-width="1">
+              <line x1="0" y1="80" x2="800" y2="80" /><line x1="0" y1="160" x2="800" y2="160" /><line x1="0" y1="240" x2="800" y2="240" />
+              <line x1="160" y1="0" x2="160" y2="320" /><line x1="320" y1="0" x2="320" y2="320" /><line x1="480" y1="0" x2="480" y2="320" /><line x1="640" y1="0" x2="640" y2="320" />
+            </g>
+            <path d="M0,0 L240,0 L215,52 L160,62 L115,44 L50,65 L0,90 Z" fill="#2c2419" stroke="#8a6c39" stroke-width="1.3" />
+            <path d="M270,0 L355,0 L405,98 L372,138 L335,122 L305,72 Z" fill="#2c2419" stroke="#8a6c39" stroke-width="1.3" />
+            <path d="M312,135 L360,136 L348,162 L306,154 Z" fill="#2c2419" stroke="#8a6c39" stroke-width="1.2" />
+            <path d="M445,0 L620,0 L585,95 L535,132 L495,112 L465,65 Z" fill="#2c2419" stroke="#8a6c39" stroke-width="1.3" />
+            <path d="M472,188 L568,192 L560,206 L468,202 Z" fill="#2c2419" stroke="#8a6c39" stroke-width="1.2" />
+            <path d="M0,255 L260,248 L430,275 L580,262 L735,244 L800,228 L800,320 L0,320 Z" fill="#32281c" stroke="#8a6c39" stroke-width="1.4" />
+            <path d="M136,84 Q280,145 512,195 T608,248 L656,243 L688,249" fill="none" stroke="#c99c4a" stroke-width="2" stroke-dasharray="7,6" opacity="0.72" />
+            <g fill="rgba(234,224,202,0.52)" font-family="Georgia,serif" font-style="italic" font-size="11">
+              <text x="88" y="34">TOULON</text>
+              <text x="318" y="64">ITALIA</text>
+              <text x="498" y="220">CRETE</text>
+              <text x="580" y="294">ALEXANDRIA</text>
+              <text x="676" y="284">ABOUKIR BAY</text>
+            </g>
+          </svg>
+          <div id="chart-pins"></div>
+        </div>
+
+        <div class="chapter-brief-box">
+          <div class="cb-head">
+            <div>
+              <div class="np-kicker" id="cb-roman">Chapter I • 21 May 1798</div>
+              <div class="np-title" id="cb-title">The Blind Gale</div>
+              <div class="np-sub" id="cb-rival">Rival: Capitaine Armand de Kerguelen</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button id="btn-cabin-tutorial" class="brass-switch teal" style="padding:9px 14px;">Sea Trials (Tutorial)</button>
+              <button id="btn-sail-chapter" class="btn-brass-hero" style="padding:10px 22px;font-size:12px;">Sail Chapter</button>
+            </div>
+          </div>
+          <p id="cb-desc" class="cb-desc"></p>
+          <div class="cb-foot">
+            <span id="cb-obj" class="cb-obj"></span>
+            <button id="btn-unlock-all" class="ghost-link" style="font-size:10px;">Admiralty Pass: Unlock All 5 Chapters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-pane="refit">
+        <div class="stores-bar">
+          <div>Carpenter's Timber: <b id="store-timber">25</b></div>
+          <div>Spare Stern Anchors: <b id="store-anchors">1</b></div>
+          <div>French Cipher: <b id="store-cipher">LOCKED</b></div>
+          <div>Standing: <b id="store-honor">HONORABLE</b></div>
+        </div>
+        <div id="refit-fleet-list" class="refit-grid"></div>
+        <div class="duet-box">
+          <div>
+            <div class="np-kicker">The Great Cabin Ritual</div>
+            <div class="np-title">Violin &amp; Cello Duet with Dr. Maturin</div>
+            <div class="np-sub">Play Luigi Boccherini's <i>Passa Calle</i> in the stern gallery to steady the squadron's nerve (+18% crew morale before next engagement).</div>
+          </div>
+          <button id="btn-play-duet" class="brass-switch teal">♪ Play Duet</button>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-pane="ledger">
+        <div class="ledger-stats" style="color:#eae0ca;border-color:rgba(201,156,74,0.35);">
+          <div>Campaign Broadsides<b id="arch-shots" style="color:#f2cf83;">0</b></div>
+          <div>Stern Rakes<b id="arch-rakes" style="color:#f2cf83;">0</b></div>
+          <div>Total Royal Navy Fallen<b id="arch-dead" style="color:#e03c32;">0</b></div>
+        </div>
+        <div class="cabin-subhead">Entered Permanently in the Ship's Log:</div>
+        <div id="archive-roll" class="archive-roll"></div>
+        <div class="btn-row" style="justify-content:flex-end;margin-top:10px;">
+          <button id="btn-reset-campaign" class="brass-switch crimson">Erase Campaign Log</button>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-pane="audio">
+        <div class="now-playing-box">
+          <div class="np-kicker">Luigi Boccherini Op. 30 No. 6 &amp; G. 448 — Now Playing</div>
+          <div id="now-playing-title" class="np-title">I. Le Campane dell'Ave Maria</div>
+          <div id="now-playing-sub" class="np-sub">Main Theme — Twilight Bells, Cello &amp; Watch Drum</div>
+        </div>
+        <div class="btn-row" style="margin:8px 0 10px;">
+          <button class="brass-switch amber active" data-music-mode="AUTO">Auto Adaptive</button>
+          <button class="brass-switch" data-music-mode="AVE_MARIA">I. Ave Maria</button>
+          <button class="brass-switch" data-music-mode="NOCTURNE">II. Nocturne</button>
+          <button class="brass-switch" data-music-mode="PASSA_CALLE">III. Passa Calle</button>
+          <button class="brass-switch" data-music-mode="FANDANGO">IV. Fandango</button>
+          <button class="brass-switch teal" data-music-mode="CABIN_DUET">V. Cabin Duet</button>
+          <button class="brass-switch" data-music-mode="LAMENT">VI. Elegy</button>
+        </div>
+        <div class="slider-row"><span>Boccherini Score</span><input id="vol-music" type="range" min="0" max="1" step="0.02" value="0.66"></div>
+        <div class="slider-row"><span>Storm Surf &amp; Oak</span><input id="vol-amb" type="range" min="0" max="1" step="0.02" value="0.44"></div>
+        <div class="slider-row"><span>Broadsides &amp; Signals</span><input id="vol-sfx" type="range" min="0" max="1" step="0.02" value="0.78"></div>
+
+        <div class="cabin-subhead" style="margin-top:12px;">Painterly Art Pack Swapper</div>
+        <div class="art-grid">
+          <div class="art-slot">
+            <img data-art-preview="hull_uk_74" alt="74g Ship" />
+            <div><label>74-Gun Hull<br><span class="slot-sub">Replace PNG</span><input type="file" accept="image/*" data-art-input="hull_uk_74" /></label></div>
+          </div>
+          <div class="art-slot">
+            <img data-art-preview="hull_fr_90" alt="90g Ship" />
+            <div><label>90-Gun Nemesis<br><span class="slot-sub">Replace PNG</span><input type="file" accept="image/*" data-art-input="hull_fr_90" /></label></div>
+          </div>
+          <div class="art-slot">
+            <img data-art-preview="portrait_hardy" alt="Hardy" />
+            <div><label>Capt. Hardy<br><span class="slot-sub">Replace PNG</span><input type="file" accept="image/*" data-art-input="portrait_hardy" /></label></div>
+          </div>
+          <div class="art-slot">
+            <img data-art-preview="portrait_villeneuve" alt="Villeneuve" />
+            <div><label>Adm. Villeneuve<br><span class="slot-sub">Replace PNG</span><input type="file" accept="image/*" data-art-input="portrait_villeneuve" /></label></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button id="btn-mute" class="brass-switch">Mute All</button>
+          <button id="btn-reset-art" class="brass-switch">Restore Art</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;justify-content:flex-end;">
+        <button id="btn-close-sanctuary" class="brass-switch amber active">Close Great Cabin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLACK-BORDERED SURGEON'S CASUALTY ROLL / CHAPTER AFTERMATH & EPILOGUE -->
+  <div id="casualty-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2 id="cas-header">Surgeon's Casualty Roll</h2>
+      <div class="ledger-outcome" id="cas-outcome"></div>
+      <p id="cas-epilogue" class="epilogue-text"></p>
+      <div class="ledger-stats">
+        <div>Broadsides Fired<b id="cas-shots">0</b></div>
+        <div>Stern Rakes Landed<b id="cas-rakes">0</b></div>
+        <div>Royal Navy Fallen<b id="cas-dead">0</b></div>
+      </div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">Entered in the Ship's Log:</div>
+      <div class="fallen-roll" id="cas-roll"></div>
+      <div class="btn-row" style="justify-content:center;gap:10px;margin-top:14px;">
+        <button id="btn-replay" class="brass-switch" style="padding:10px 18px;">Sail Chapter Again</button>
+        <button id="btn-next-cabin" class="btn-brass-hero" style="padding:10px 24px;font-size:12.5px;">Return to Great Cabin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERED ZERO-CORS MODULES -->
+  <script src="src/assets/embeddedAtlas.js"></script>
+  <script src="src/core/haptics.js"></script>
+  <script src="src/core/audio.js"></script>
+  <script src="src/core/music.js"></script>
+  <script src="src/systems/CampaignData.js"></script>
+  <script src="src/rendering/WebGLAtmosphere.js"></script>
+  <script src="src/rendering/BattleRenderer.js"></script>
+  <script src="src/systems/IntelSystem.js"></script>
+  <script src="src/systems/AdmiralAI.js"></script>
+  <script src="src/systems/BattleEngine.js"></script>
+  <script src="src/ui/AdmiraltyChart.js"></script>
+  <script src="src/ui/LivingHUD.js"></script>
+  <script src="src/ui/TutorialSystem.js"></script>
+  <script src="src/ui/Controller.js"></script>
+</body>
+</html>
