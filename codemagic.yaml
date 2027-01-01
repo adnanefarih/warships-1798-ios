@@ -4,23 +4,18 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
 
-    # Must match the exact "App Store Connect API key name" you save in
-    # Codemagic > Team settings > Integrations > Developer Portal > Manage keys
     integrations:
       app_store_connect: warships_api_key
 
     environment:
       ios_signing:
         distribution_type: app_store
-        # CHANGE THIS to your exact Bundle ID registered in Apple Developer Portal & App Store Connect:
         bundle_identifier: com.yourstudio.warships1798
       vars:
-        # CHANGE THESE TWO VALUES BEFORE RUNNING YOUR FIRST BUILD:
         BUNDLE_ID: "com.yourstudio.warships1798"
-        APP_STORE_APPLE_ID: 1234567890   # Numeric Apple ID from App Store Connect > App Information
+        APP_STORE_APPLE_ID: 6855256673
         XCODE_PROJECT: "Warships1798.xcodeproj"
         XCODE_SCHEME: "Warships1798"
-      # Uses Xcode 26/27+ (iOS 26+ SDK), satisfying Apple's mandatory SDK requirement
       xcode: latest
 
     scripts:
@@ -61,7 +56,5 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        # Uploads directly to App Store Connect & TestFlight automatically
         submit_to_testflight: true
-        # Keep false for first release so you can attach screenshots & metadata before clicking Submit for Review
         submit_to_app_store: false
