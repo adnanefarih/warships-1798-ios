@@ -155,7 +155,9 @@ WW.AdmiraltyChart = (function () {
     }
     if (btn) btn.classList.toggle("active", mode > 0);
     if (expBtn) {
-      expBtn.textContent = mode === 2 ? "↙ Fold Slip" : "⤢ Unfold Chart";
+      const icFold = '<svg class="ic-svg-xs" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 6V2.5M10 6h3.5M10 6l4-4M6 10v3.5M6 10H2.5M6 10l-4 4"/></svg>';
+      const icUnfold = '<svg class="ic-svg-xs" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5l4.5-4.5"/></svg>';
+      expBtn.innerHTML = mode === 2 ? `${icFold}<span>Fold Slip</span>` : `${icUnfold}<span>Unfold Chart</span>`;
       expBtn.title = mode === 2 ? "Fold back to compact corner binnacle slip [M]" : "Unfold full 1798 Admiralty copperplate sheet";
     }
   }

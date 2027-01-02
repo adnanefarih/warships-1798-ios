@@ -393,7 +393,8 @@ WW.BattleEngine = (function () {
     const baseZoom = ch.defaultZoom || 0.54;
     state.cam.x = vg.x + (ch.id === 4 ? 360 : 180);
     state.cam.y = vg.y - 10;
-    state.cam.zoom = window.innerWidth < 760 ? baseZoom * 0.76 : baseZoom;
+    const isPhoneView = window.innerHeight <= 520 || window.innerWidth < 820;
+    state.cam.zoom = isPhoneView ? baseZoom * 0.76 : baseZoom;
     state.cam.followFlagship = true;
   }
 
@@ -431,7 +432,7 @@ WW.BattleEngine = (function () {
       return;
     }
     state.activeCodec = state.codecQueue.shift();
-    state.codecTimer = 7.0;
+    state.codecTimer = window.innerHeight <= 520 ? 4.8 : 7.0;
     WW.Audio.playCodecChime(state.activeCodec.isEnemy);
     if (onCodecChange) onCodecChange(state.activeCodec);
   }

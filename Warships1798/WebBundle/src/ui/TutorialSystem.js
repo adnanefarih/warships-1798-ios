@@ -44,7 +44,7 @@ WW.Tutorial = (function () {
       id: "BROADSIDE",
       officer: "Capt. Thomas Hardy • Quarterdeck",
       title: "3. Pull a Broadside Lanyard",
-      body: "Turn your side toward the lit <b>Target Hulk</b> until <b>◀ PORT</b> or <b>STBD ▶</b> (bottom-right) glows gold, then tap it to fire!",
+      body: "Turn your side toward the lit <b>Target Hulk</b> until <b>PORT</b> or <b>STBD</b> (bottom-right) glows gold, then tap it to fire!",
       tip: "Crossing an enemy's stern or bow lands a devastating Stern Rake.",
       getSpotSelector: () => ".lanyard-pair",
       codecDone: { speaker: "hardy", text: "Thunderous broadside! Watch the burning slow-match ring around each medallion as our gunners reload." },
@@ -53,7 +53,7 @@ WW.Tutorial = (function () {
       id: "ANCHOR",
       officer: "Capt. Thomas Hardy • Quarterdeck",
       title: "4. Drop Your Stern Anchor",
-      body: "Tap <b>⚓ ANCHOR</b> (bottom-left) to drop a stern anchor and steady HMS Vanguard's gun deck.",
+      body: "Tap <b>ANCHOR</b> (bottom-left) to drop a stern anchor and steady HMS Vanguard's gun deck.",
       tip: "Anchored ships reload +22% faster and swivel ±28° via the compass. Tap Cut Cable anytime to sail free!",
       getSpotSelector: () => "#btn-anchor",
       codecDone: { speaker: "hardy", text: "Sixty fathoms paid out and snubbed fast! Tap Cut Cable whenever you wish to get back under sail." },
@@ -63,7 +63,7 @@ WW.Tutorial = (function () {
       officer: "Dr. Stephen Maturin • Intelligence",
       title: "5. Load Rigging-Shredding Chain Shot",
       body: "Select <b>Chain</b> on the cast-iron Shot Coins (bottom-right, or tap the <b>Shot Cycler</b> on iPhone) to load Chain Shot.",
-      tip: "Chain Shot shreds enemy sails so they surrender—letting you ⚔ Board Prize for timber, anchors, and ciphers!",
+      tip: "Chain Shot shreds enemy sails so they surrender—letting you Board Prize for timber, anchors, and ciphers!",
       getSpotSelector: () => ".shot-tray",
       codecDone: { speaker: "maturin", text: "Chain Shot rammed home! Crippling an enemy's canvas lets our boat crews board her intact." },
     },
@@ -275,7 +275,7 @@ WW.Tutorial = (function () {
       }
       if ((st.shotsFiredUK || 0) > stepShotsBase) completeCurrentStep(false);
     } else if (step.id === "ANCHOR") {
-      if (statusEl) statusEl.textContent = "Tap ⚓ Anchor (bottom-left)";
+      if (statusEl) statusEl.textContent = "Tap ANCHOR (bottom-left)";
       if (vg.anchoring || vg.anchored || anchorTriggeredFlag) completeCurrentStep(false);
     } else if (step.id === "AMMO") {
       const pendA = st.pendingShipOrders.find((o) => o.shipId === vg.id && o.kind === "AMMO");

@@ -21,6 +21,11 @@ WW.Controller = (function () {
   function isCompactViewport() {
     return window.innerWidth <= 980 || window.innerHeight <= 540;
   }
+
+  function syncIPhoneCompactClass() {
+    const isPhoneLand = window.innerHeight <= 520 && window.innerWidth > window.innerHeight;
+    document.body.classList.toggle("iphone-compact-hud", isPhoneLand);
+  }
   let signalsOpen = !isCompactViewport();
   let userToggledSignals = false;
   let objOpen = false;
@@ -87,7 +92,12 @@ WW.Controller = (function () {
   }
 
   const AMMO_ORDER = ["ROUND", "DOUBLE", "CHAIN", "GRAPE"];
-  const AMMO_ICONS = { ROUND: "●", DOUBLE: "●●", CHAIN: "⛓", GRAPE: "⋮" };
+  const AMMO_ICONS = {
+    ROUND:  '<svg class="shot-svg-sm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="currentColor"/></svg>',
+    DOUBLE: '<svg class="shot-svg-sm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.2" cy="8.5" r="3.6" fill="currentColor"/><circle cx="11.2" cy="7.5" r="3.6" fill="currentColor"/></svg>',
+    CHAIN:  '<svg class="shot-svg-sm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.8" cy="8" r="2.7" fill="currentColor"/><circle cx="12.2" cy="8" r="2.7" fill="currentColor"/><path d="M6.2 8h3.6" stroke="currentColor" stroke-width="1.7" stroke-dasharray="1.5 1"/></svg>',
+    GRAPE:  '<svg class="shot-svg-sm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="2" fill="currentColor"/><circle cx="5.4" cy="8" r="2" fill="currentColor"/><circle cx="10.6" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="11.8" r="2" fill="currentColor"/></svg>',
+  };
 
   const $ = (id) => document.getElementById(id);
 
@@ -227,9 +237,9 @@ WW.Controller = (function () {
         <div class="spy-row"><span>Way &amp; Canvas</span><b>${rep.speedText}</b></div>
         <div class="spy-row"><span>Helm / Doctrine</span><b>${rep.headingText}</b></div>
         <div class="spy-row"><span>Oak / Rigging</span><b class="${hullCls}">${rep.hullPct}% / <span class="${rigCls}">${rep.rigPct}%</span></b></div>
-        <div class="spy-row"><span>Crew &amp; Anchors</span><b>${rep.crewPct}% • ${rep.isFireship ? "0" : rep.anchorsLeft + "/2 ⚓"}</b></div>
+        <div class="spy-row"><span>Crew &amp; Anchors</span><b>${rep.crewPct}% • ${rep.isFireship ? "0" : rep.anchorsLeft + "/2 Anchors"}</b></div>
         <div class="spy-row"><span>Port / Stbd</span><b>${rep.portStatus} • ${rep.stbdStatus} (${rep.ammoName})</b></div>
-        ${rep.pendingText ? `<div class="spy-row"><span>Signal In Flight</span><b class="warn">⏳ ${rep.pendingText}</b></div>` : ""}
+        ${rep.pendingText ? `<div class="spy-row"><span>Signal In Flight</span><b class="warn">${rep.pendingText}</b></div>` : ""}
       `;
       const rowsEl = $("spy-rows");
       if (rowsEl._prevHtml !== newHtml) {
@@ -321,7 +331,7 @@ WW.Controller = (function () {
         $("binnacle-label").textContent = `Relay → ${vg.shortName} (${link.delay}s)`;
       }
       $("binnacle-label").style.color = vg.pendantColor || "#c99c4a";
-      $("binnacle-kts").textContent = vg.anchored ? "⚓ ANCHORED" : (vg.takenAback ? "ABACK!" : `${vg.speedKts.toFixed(1)} kt`);
+      $("binnacle-kts").textContent = vg.anchored ? "ANCHORED" : (vg.takenAback ? "ABACK!" : `${vg.speedKts.toFixed(1)} kt`);
 
       const ancBtn = $("btn-anchor");
       const ancLbl = $("anchor-label");
@@ -377,7 +387,7 @@ WW.Controller = (function () {
         b.classList.toggle("active", b.dataset.ammo === showAmmo);
       });
       const ammoObj = WW.CampaignData.AMMO_TYPES[showAmmo] || WW.CampaignData.AMMO_TYPES.ROUND;
-      $("ammo-cycle-label").textContent = `${AMMO_ICONS[showAmmo] || "●"} ${ammoObj.name}`;
+      $("ammo-cycle-label").innerHTML = `${AMMO_ICONS[showAmmo] || AMMO_ICONS.ROUND} ${ammoObj.name}`;
       $("btn-autofire").classList.toggle("active", !!vg.autoFire);
     }
 
@@ -510,7 +520,7 @@ WW.Controller = (function () {
         <div class="refit-card">
           <div class="rc-title">${tmpl.name} (${tmpl.guns}) ${badge}</div>
           <div class="rc-stat" style="font-style:italic;opacity:0.8;">${tmpl.captainName}</div>
-          <div class="rc-stat">Oak: <b>${f.hull}%</b> • Rig: <b>${f.rigging}%</b> • Crew: <b>${f.crew}%</b> • ⚓ <b>${f.anchorsLeft}/2</b></div>
+          <div class="rc-stat">Oak: <b>${f.hull}%</b> • Rig: <b>${f.rigging}%</b> • Crew: <b>${f.crew}%</b> • Anchors: <b>${f.anchorsLeft}/2</b></div>
           <div class="btn-row" style="margin-top:6px;">
             <button class="brass-switch compact-sw" data-repair-ship="${id}" ${(!needsRep || prog.timber < 15) ? "disabled" : ""}>Repair (-15 Timber)</button>
             <button class="brass-switch teal compact-sw" data-anchor-ship="${id}" ${(!needsAnc || prog.spareAnchors <= 0) ? "disabled" : ""}>+1 Anchor</button>
@@ -596,6 +606,9 @@ WW.Controller = (function () {
   }
 
   function launchChapter(chapterId) {
+    document.body.classList.remove("decks-cleared");
+    if ($("btn-hud-toggle")) $("btn-hud-toggle").classList.remove("active");
+    syncIPhoneCompactClass();
     closeSanctuary();
     $("title-overlay").classList.add("hidden");
     $("casualty-modal").classList.remove("open");
@@ -1149,6 +1162,16 @@ WW.Controller = (function () {
       document.body.classList.toggle("corner-chart-open", m === 1);
     }
 
+    // 1-Tap Clear Decks / Cinema Ocean Toggle ([U] / Top-Right Eye Watch Bezel)
+    $("btn-hud-toggle").addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      WW.Audio.init();
+      WW.Audio.playBrassTick();
+      const cleared = document.body.classList.toggle("decks-cleared");
+      $("btn-hud-toggle").classList.toggle("active", cleared);
+      showToast(cleared ? "Decks Cleared — Pure Sea View [U]" : "Quarterdeck Instruments Restored");
+    });
+
     // Two-Stage 1798 Admiralty Hydrographic Plot Actions ([M] / Top-Right Chart Scroll)
     $("btn-chart-toggle").addEventListener("click", (e) => {
       e.currentTarget.blur();
@@ -1200,7 +1223,7 @@ WW.Controller = (function () {
       const st = WW.BattleEngine.state;
       st.paused = !st.paused;
       $("btn-pause").classList.toggle("active", st.paused);
-      $("btn-pause").textContent = st.paused ? "▶" : "❚❚";
+      $("btn-pause").innerHTML = st.paused ? '<svg class="ic-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4L13.2 8l-9 5.6V2.4z"/></svg>' : '<svg class="ic-svg" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="0.6" fill="currentColor"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="0.6" fill="currentColor"/></svg>';
       showToast(st.paused ? "Watch Paused" : "Watch Resumed");
     });
     $("btn-cabin").addEventListener("click", (e) => {
@@ -1317,6 +1340,7 @@ WW.Controller = (function () {
       else if (k === "v") $("btn-fireship").click();
       else if (k === "h") $("btn-follow").click();
       else if (k === "m") $("btn-chart-toggle").click();
+      else if (k === "u") $("btn-hud-toggle").click();
       else if (e.key === "Escape" && WW.AdmiraltyChart && WW.AdmiraltyChart.getMode() > 0) $("btn-chart-close").click();
       else if (e.key === "Tab") {
         e.preventDefault();
@@ -1368,6 +1392,7 @@ WW.Controller = (function () {
     });
 
     function onResize() {
+      syncIPhoneCompactClass();
       const w = window.innerWidth, h = window.innerHeight;
       WW.WebGLAtmosphere.resize(w, h);
       WW.BattleRenderer.resize(w, h);

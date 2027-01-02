@@ -569,7 +569,7 @@ WW.BattleRenderer = (function () {
       else if (ship.struck) suffix = " — Struck [Board]";
       else if (ship.grounded) suffix = " — Aground";
       else if (ship.foulTimer > 0) suffix = " — Fouled";
-      else if (ship.anchored) suffix = " ⚓";
+      else if (ship.anchored) suffix = " (Anchored)";
       ctx.fillText(ship.name + suffix, 0, 0);
       ctx.restore();
     }
